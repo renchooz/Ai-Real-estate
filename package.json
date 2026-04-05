@@ -1,0 +1,34 @@
+{
+  "name": "real-estate-platform",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "gateway",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev:gateway": "npm run dev -w gateway",
+    "dev:auth": "npm run dev -w auth-service",
+    "dev:user": "npm run dev -w user-service",
+    "dev:property": "npm run dev -w property-service",
+    "dev:search": "npm run dev -w search-service",
+    "dev:inquiry": "npm run dev -w inquiry-service",
+    "dev:ai": "npm run dev -w ai-service",
+    "dev:notification": "npm run dev -w notification-service",
+    "dev:admin": "npm run dev -w admin-service",
+    "dev:frontend": "npm run dev -w frontend",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+      "dev:all": "concurrently \"npm run dev -w auth-service\" \"npm run dev -w user-service\" \"npm run dev -w property-service\" \"npm run dev -w search-service\" \"npm run dev -w inquiry-service\" \"npm run dev -w ai-service\" \"npm run dev -w notification-service\" \"npm run dev -w admin-service\" \"npm run dev -w gateway\" \"npm run dev -w frontend\""
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "p-limit": "^3.1.0",
+    "p-locate": "^5.0.0",
+    "p-try": "^2.2.0"
+  }
+}
